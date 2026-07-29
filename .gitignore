@@ -1,0 +1,10 @@
+.idea/
+*.class
+*.log
+*.err
+simple-run/data/
+simple-run/sources.txt
+simple-run/debug-test.js
+simple-run/debug.png
+simple-run/ui-*.png
+target/

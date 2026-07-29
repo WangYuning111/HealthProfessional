@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Professional - Medical Management System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="login-view" id="login-view">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="brand-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                    <div class="login-title">Health Pro</div>
+                    <div class="login-subtitle">Medical Management System</div>
+                </div>
+            </div>
+            <form id="form-login">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" required placeholder="Enter username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Enter password" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <div class="login-hint">
+                <div class="login-hint-title">Demo Account</div>
+                <div class="login-hint-row">
+                    <span class="login-hint-label">Username</span>
+                    <code class="login-hint-value">admin</code>
+                </div>
+                <div class="login-hint-row">
+                    <span class="login-hint-label">Password</span>
+                    <code class="login-hint-value">admin123</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-shell" id="app-shell" style="display:none">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="brand-text">
+                <div class="brand-title">Health Pro</div>
+                <div class="brand-sub">Medical Management System</div>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link" data-page="doctors">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Doctors</span>
+            </a>
+            <a href="#" class="nav-link" data-page="appointments">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Appointments</span>
+            </a>
+            <a href="#" class="nav-link" data-page="reports">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="nav-link" data-page="system">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <span>System</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>System Running</span>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <div class="topbar-right">
+                <span class="user-info" id="user-info"></span>
+                <button class="btn btn-text" id="btn-logout">Logout</button>
+                <span class="time" id="current-time"></span>
+            </div>
+        </header>
+
+        <div class="content" id="content">
+            <!-- Dashboard -->
+            <div class="page active" id="page-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Doctors</div>
+                        <div class="stat-value" id="stat-doctors">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Appointments</div>
+                        <div class="stat-value" id="stat-appointments">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Today</div>
+                        <div class="stat-value" id="stat-today">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pending</div>
+                        <div class="stat-value" id="stat-pending">0</div>
+                    </div>
+                </div>
+                <div class="cards-row">
+                    <div class="card">
+                        <div class="card-header">Recent Appointments</div>
+                        <div class="card-body">
+                            <table class="table" id="dashboard-appointments-table">
+                                <thead><tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">Doctor Distribution</div>
+                        <div class="card-body">
+                            <table class="table" id="dashboard-specialty-table">
+                                <thead><tr><th>Specialty</th><th>Count</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctors -->
+            <div class="page" id="page-doctors">
+                <div class="toolbar">
+                    <button class="btn btn-primary" id="btn-add-doctor">+ Add Doctor</button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table" id="doctors-table">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Department</th><th>Specialty</th><th>Type</th><th>Extra</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments -->
+            <div class="page" id="page-appointments">
+                <div class="toolbar">
+                    <button class="btn btn-primary" id="btn-add-appointment">+ Add Appointment</button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table" id="appointments-table">
+                            <thead>
+                                <tr><th>ID</th><th>Patient</th><th>Phone</th><th>Doctor</th><th>Time</th><th>Status</th><th>Notes</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports -->
+            <div class="page" id="page-reports">
+                <div class="cards-row">
+                    <div class="card">
+                        <div class="card-header">Doctor Statistics</div>
+                        <div class="card-body">
+                            <table class="table" id="report-doctors-table">
+                                <thead><tr><th>Doctor</th><th>Department</th><th>Appointments</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">Appointment Statistics</div>
+                        <div class="card-body">
+                            <table class="table" id="report-appointments-table">
+                                <thead><tr><th>Status</th><th>Count</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">Workload Ranking</div>
+                        <div class="card-body">
+                            <table class="table" id="report-workload-table">
+                                <thead><tr><th>Doctor</th><th>Workload</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System -->
+            <div class="page" id="page-system">
+                <div class="cards-row">
+                    <div class="card">
+                        <div class="card-header">Data Backup</div>
+                        <div class="card-body">
+                            <p class="help-text">Create a full backup or restore from an existing one.</p>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" id="btn-backup">Backup Now</button>
+                            </div>
+                            <div class="backup-list">
+                                <div class="subheader">Backup History</div>
+                                <ul id="backup-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">Data Export</div>
+                        <div class="card-body">
+                            <p class="help-text">Export current doctor and appointment data as CSV files.</p>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" id="btn-export-doctors">Export Doctors</button>
+                                <button class="btn btn-secondary" id="btn-export-appointments">Export Appointments</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">System Status</div>
+                        <div class="card-body">
+                            <p class="help-text">Runtime status and basic metrics.</p>
+                            <div class="health-item">
+                                <span>Service Status</span>
+                                <span class="badge badge-success" id="health-status">Checking...</span>
+                            </div>
+                            <div class="health-item">
+                                <span>Doctor Count</span>
+                                <span class="text-muted" id="health-doctors">0</span>
+                            </div>
+                            <div class="health-item">
+                                <span>Appointment Count</span>
+                                <span class="text-muted" id="health-appointments">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Doctor -->
+    <div class="modal" id="modal-doctor">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Doctor</h3>
+                <button class="modal-close" data-close>&times;</button>
+            </div>
+            <form id="form-doctor">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" name="department" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Specialty</label>
+                        <input type="text" name="specialty" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select name="type" required>
+                            <option value="GP">General Practitioner</option>
+                            <option value="CARDIOLOGIST">Cardiologist</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row" id="doctor-extra-row">
+                    <div class="form-group" id="doctor-extra-group">
+                        <label id="doctor-extra-label">Family Doctor</label>
+                        <select name="familyDoctor">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Appointment -->
+    <div class="modal" id="modal-appointment">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Appointment</h3>
+                <button class="modal-close" data-close>&times;</button>
+            </div>
+            <form id="form-appointment">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" name="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" name="patientPhone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Doctor</label>
+                        <select name="doctorId" id="appointment-doctor-select" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Appointment Time</label>
+                        <input type="datetime-local" name="appointmentTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea name="notes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/app.js"></script>
+    </div>
+</body>
+</html>
