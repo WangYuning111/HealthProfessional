@@ -9,13 +9,28 @@
 ## Preview
 
 ![Login](simple-run/screenshot-login.jpg)
+*Login page — Secure authentication with demo account hint, gradient background and animated card entrance.*
+
 ![Dashboard](simple-run/screenshot-dashboard.jpg)
+*Dashboard — Overview of total doctors, total appointments, today's count, pending appointments, recent appointments list, and doctor distribution by specialty.*
+
 ![Doctors](simple-run/screenshot-doctors.jpg)
+*Doctor Management — Tabular view of all doctors with ID, name, department, specialty, type, and extra attributes. Supports one-click deletion.*
+
 ![Appointments](simple-run/screenshot-appointments.jpg)
+*Appointment Management — Full appointment list with patient info, assigned doctor, time, status, and notes. Supports complete, cancel, and delete operations.*
+
 ![Add Doctor](simple-run/screenshot-add-doctor.jpg)
+*Add Doctor Modal — Form to create a new doctor with name, department, specialty, and type-specific fields (family doctor toggle for GP, board certification for Cardiologist).*
+
 ![Add Appointment](simple-run/screenshot-add-appointment.jpg)
+*Add Appointment Modal — Form to schedule a new appointment with patient name, phone, doctor selection, and appointment time.*
+
 ![Reports](simple-run/screenshot-reports.jpg)
+*Reports — Three statistical tables: doctor statistics by appointment count, appointment status distribution, and workload ranking of doctors.*
+
 ![System](simple-run/screenshot-system.jpg)
+*System Page — Data backup with one-click snapshot, CSV export for doctors/appointments, system health status, and backup history with restore capability.*
 
 ---
 
@@ -309,13 +324,28 @@ Developed independently out of interest in building practical healthcare managem
 ## 效果预览
 
 ![登录页](simple-run/screenshot-login.jpg)
+*登录页面 — 安全认证登录，含演示账号提示，渐变背景与动画卡片入场效果。*
+
 ![仪表盘](simple-run/screenshot-dashboard.jpg)
+*仪表盘 — 概览医生总数、预约总数、今日预约、待处理预约，以及最近预约列表和医生专科分布。*
+
 ![医生管理](simple-run/screenshot-doctors.jpg)
+*医生管理 — 表格展示所有医生，包含 ID、姓名、科室、专科、类型及额外属性，支持一键删除。*
+
 ![预约管理](simple-run/screenshot-appointments.jpg)
+*预约管理 — 完整预约列表，包含患者信息、分配医生、时间、状态和备注，支持完成、取消和删除操作。*
+
 ![新增医生](simple-run/screenshot-add-doctor.jpg)
+*新增医生弹窗 — 创建新医生的表单，包含姓名、科室、专科及类型专属字段（全科医生可选家庭医生，心脏科医生填写认证编号）。*
+
 ![新增预约](simple-run/screenshot-add-appointment.jpg)
+*新增预约弹窗 — 预约表单，填写患者姓名、电话、选择医生和预约时间。*
+
 ![报表](simple-run/screenshot-reports.jpg)
+*报表页面 — 三张统计表：医生预约数量统计、预约状态分布、医生工作量排名。*
+
 ![系统](simple-run/screenshot-system.jpg)
+*系统页面 — 一键数据备份、CSV 导出医生/预约数据、系统健康状态、备份历史与恢复功能。*
 
 ---
 
